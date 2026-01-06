@@ -5,7 +5,7 @@
 WIRE_TAGS = "oss"
 
 -include local/Makefile
-include .citools/Variables.mk
+-include .citools/Variables.mk
 
 GO = go
 GO_VERSION = 1.25.5
