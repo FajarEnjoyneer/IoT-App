@@ -4,6 +4,8 @@
 FROM node:22-alpine AS js-builder
 
 RUN apk add --no-cache git
+RUN git config --global core.autocrlf input
+
 RUN corepack enable
 
 ENV YARN_HTTP_TIMEOUT=1000000
@@ -33,7 +35,7 @@ RUN yarn nx run-many -t build --projects='tag:scope:plugin'
 RUN NODE_ENV=production ./node_modules/.bin/webpack --config scripts/webpack/webpack.prod.js
 
 # Stage 2: Backend Build
-FROM golang:1.25-alpine AS go-builder
+FROM golang:1.23-alpine AS go-builder
 
 RUN apk add --no-cache gcc g++ make git bash
 
