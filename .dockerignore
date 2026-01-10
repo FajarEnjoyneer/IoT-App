@@ -1,0 +1,26 @@
+.awcache
+.dockerignore
+.git
+.gitignore
+.vscode
+bin
+!bin/grafana-linux-k8s
+data*
+dist
+docker
+Dockerfile
+docs
+dump.rdb
+node_modules
+**/node_modules
+/tmp
+# Exclude root files not needed for build
+docker-compose*.yml
+.env*
+*.md
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/versions
+!.yarn/cache
