@@ -32,7 +32,7 @@ RUN yarn nx run-many -t build --projects='tag:scope:plugin'
 RUN NODE_ENV=production ./node_modules/.bin/webpack --config scripts/webpack/webpack.prod.js
 
 # Stage 2: Backend Build
-FROM golang:1.23-alpine AS go-builder
+FROM golang:1.25.5-alpine AS go-builder
 
 RUN apk add --no-cache gcc g++ make git bash
 
