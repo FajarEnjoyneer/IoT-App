@@ -17,6 +17,9 @@ WORKDIR /tmp/grafana/frontend
 # Copy frontend module
 COPY frontend/ .
 
+# Create symlink for yarn patches (yarn looks in parent directory)
+RUN ln -s /tmp/grafana/frontend/.yarn /tmp/grafana/.yarn
+
 # Install dependencies
 RUN yarn install
 
