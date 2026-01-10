@@ -31,7 +31,7 @@ jobs:
 
       - name: Install Frontend Dependencies
         working-directory: frontend
-        run: yarn install
+        run: yarn install --no-immutable
 
       - name: Run Frontend Tests
         working-directory: frontend

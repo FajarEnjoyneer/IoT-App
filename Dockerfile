@@ -21,7 +21,7 @@ COPY frontend/ .
 RUN ln -s /tmp/grafana/frontend/.yarn /tmp/grafana/.yarn
 
 # Install dependencies
-RUN yarn install
+RUN yarn install --no-immutable
 
 # 1. Generate themes variables
 RUN yarn nx run grafana:themes-generate
