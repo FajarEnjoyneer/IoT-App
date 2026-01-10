@@ -1,0 +1,122 @@
+! Corepack is about to download https://repo.yarnpkg.com/4.11.0/packages/yarnpkg-cli/bin/yarn.js
+FAIL public/app/core/components/Login/LoginPage.test.tsx (35.128 s)
+  Login Page
+    ✓ renders correctly (2246 ms)
+    ✕ should pass validation checks for username field (1306 ms)
+    ✓ should pass validation checks for password field (535 ms)
+    ✓ should navigate to default url if credentials is valid (817 ms)
+    ✓ renders social logins correctly (527 ms)
+    ✓ shows oauth errors (205 ms)
+    ✓ shows an error with incorrect password (1205 ms)
+    ✓ shows a different error with failed login attempts (1113 ms)
+
+  ● Login Page › should pass validation checks for username field
+
+    Expected test not to call [1mconsole.error()[22m.
+
+    If the error is expected, test for it explicitly by mocking it out using [1mjest.spyOn[22m(console, 'error').mockImplementation() and test that the warning occurs.
+
+    [31mError: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+      at HTMLCanvasElementImpl.getContext (node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+      at HTMLCanvasElement.getContext (node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+      at makeCanvasContext (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:1244:28)
+      at getCanvasFingerprint (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:1214:14)
+      at awaitIfAsync (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:51:29)
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:464:9
+      at loadSource (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:460:29)
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:519:16
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:81:34
+      at step (node_modules/tslib/tslib.js:196:27)
+      at Object.next (node_modules/tslib/tslib.js:177:57)
+      at fulfilled (node_modules/tslib/tslib.js:167:62) {
+        type: 'not implemented'
+      }[39m
+      [90m    at console.captureMessage [as error] (/app/frontend/node_modules/jest-fail-on-console/index.js:83:25)[39m
+      [90m    at VirtualConsole.<anonymous> (/app/frontend/node_modules/jest-environment-jsdom/build/index.js:63:23)[39m
+      [90m    at VirtualConsole.emit (node:events:519:28)[39m
+      [90m    at module.exports (/app/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)[39m
+      [90m    at HTMLCanvasElementImpl.getContext (/app/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)[39m
+      [90m    at HTMLCanvasElement.getContext (/app/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)[39m
+      [90m    at makeCanvasContext (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:1244:28)[39m
+      [90m    at getCanvasFingerprint (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:1214:14)[39m
+      [90m    at awaitIfAsync (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:51:29)[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:464:9[39m
+      [90m    at new Promise (<anonymous>)[39m
+      [90m    at loadSource (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:460:29)[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:519:16[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:81:34[39m
+      [90m    at step (/app/frontend/node_modules/tslib/tslib.js:196:27)[39m
+      [90m    at Object.next (/app/frontend/node_modules/tslib/tslib.js:177:57)[39m
+      [37m    at fulfilled (/app/frontend/node_modules/tslib/tslib.js:167:62)[39m
+      [31mError: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+      at HTMLCanvasElementImpl.getContext (node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+      at HTMLCanvasElement.getContext (node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+      at getVideoCard (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:2390:27)
+      at awaitIfAsync (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:51:29)
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:464:9
+      at loadSource (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:460:29)
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:519:16
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:81:34
+      at step (node_modules/tslib/tslib.js:196:27)
+      at Object.next (node_modules/tslib/tslib.js:177:57)
+      at fulfilled (node_modules/tslib/tslib.js:167:62) {
+        type: 'not implemented'
+      }[39m
+      [90m    at console.captureMessage [as error] (/app/frontend/node_modules/jest-fail-on-console/index.js:83:25)[39m
+      [90m    at VirtualConsole.<anonymous> (/app/frontend/node_modules/jest-environment-jsdom/build/index.js:63:23)[39m
+      [90m    at VirtualConsole.emit (node:events:519:28)[39m
+      [90m    at module.exports (/app/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)[39m
+      [90m    at HTMLCanvasElementImpl.getContext (/app/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)[39m
+      [90m    at HTMLCanvasElement.getContext (/app/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)[39m
+      [90m    at getVideoCard (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:2390:27)[39m
+      [90m    at awaitIfAsync (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:51:29)[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:464:9[39m
+      [90m    at new Promise (<anonymous>)[39m
+      [90m    at loadSource (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:460:29)[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:519:16[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:81:34[39m
+      [90m    at step (/app/frontend/node_modules/tslib/tslib.js:196:27)[39m
+      [90m    at Object.next (/app/frontend/node_modules/tslib/tslib.js:177:57)[39m
+      [37m    at fulfilled (/app/frontend/node_modules/tslib/tslib.js:167:62)[39m
+      [31mError: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+      at HTMLCanvasElementImpl.getContext (node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+      at HTMLCanvasElement.getContext (node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+      at getVideoCard (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:2390:88)
+      at awaitIfAsync (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:51:29)
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:464:9
+      at loadSource (node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:460:29)
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:519:16
+      at node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:81:34
+      at step (node_modules/tslib/tslib.js:196:27)
+      at Object.next (node_modules/tslib/tslib.js:177:57)
+      at fulfilled (node_modules/tslib/tslib.js:167:62) {
+        type: 'not implemented'
+      }[39m
+      [90m    at console.captureMessage [as error] (/app/frontend/node_modules/jest-fail-on-console/index.js:83:25)[39m
+      [90m    at VirtualConsole.<anonymous> (/app/frontend/node_modules/jest-environment-jsdom/build/index.js:63:23)[39m
+      [90m    at VirtualConsole.emit (node:events:519:28)[39m
+      [90m    at module.exports (/app/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)[39m
+      [90m    at HTMLCanvasElementImpl.getContext (/app/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)[39m
+      [90m    at HTMLCanvasElement.getContext (/app/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)[39m
+      [90m    at getVideoCard (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:2390:88)[39m
+      [90m    at awaitIfAsync (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:51:29)[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:464:9[39m
+      [90m    at new Promise (<anonymous>)[39m
+      [90m    at loadSource (/app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:460:29)[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:519:16[39m
+      [90m    at /app/frontend/node_modules/@fingerprintjs/fingerprintjs/dist/fp.cjs.js:81:34[39m
+      [90m    at step (/app/frontend/node_modules/tslib/tslib.js:196:27)[39m
+      [90m    at Object.next (/app/frontend/node_modules/tslib/tslib.js:177:57)[39m
+      [37m    at fulfilled (/app/frontend/node_modules/tslib/tslib.js:167:62)[39m
+      at flushUnexpectedConsoleCalls (node_modules/jest-fail-on-console/index.js:48:13)
+      at Object.<anonymous> (node_modules/jest-fail-on-console/index.js:145:7)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        35.947 s
+Ran all test suites matching /public\/app\/core\/components\/Login\/LoginPage.test.tsx/i.

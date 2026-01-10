@@ -1,0 +1,41 @@
+! Corepack is about to download https://repo.yarnpkg.com/4.11.0/packages/yarnpkg-cli/bin/yarn.js
+FAIL public/app/core/components/Branding/Branding.test.tsx
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module @grafana/api-clients/rtkq/legacy/user mapped as:
+    /app/frontend/packages/grafana-api-clients/src/clients/rtkq/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/^@grafana\/api-clients\/rtkq\/(.*)$/": "/app/frontend/packages/grafana-api-clients/src/clients/rtkq/$1"
+      },
+      "resolver": undefined
+    }
+
+      62 | interface ImportOptions {
+      63 |   dashboard: Dashboard;
+    > 64 |   overwrite: boolean;
+         |               ^
+      65 |   inputs: ImportInputs[];
+      66 |   folderUid: string;
+      67 | }
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/resolver.js:759:17)
+      at Object.<anonymous> (public/app/features/browse-dashboards/api/browseDashboardsAPI.ts:64:15)
+      at Object.<anonymous> (public/app/api/clients/folder/v1beta1/hooks.ts:47:30)
+      at Object.<anonymous> (public/app/features/dashboard/api/v1.ts:21:16)
+      at Object.<anonymous> (public/app/features/dashboard/api/UnifiedDashboardAPI.ts:14:13)
+      at Object.<anonymous> (public/app/features/dashboard/api/dashboard_api.ts:19:30)
+      at Object.<anonymous> (public/app/core/services/backend_srv.ts:33:24)
+      at Object.<anonymous> (public/test/mocks/getGrafanaContextMock.ts:12:22)
+      at Object.<anonymous> (public/test/test-utils.tsx:36:32)
+      at Object.<anonymous> (public/app/core/components/Branding/Branding.test.tsx:7:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        5.848 s
+Ran all test suites matching /public\/app\/core\/components\/Branding\/Branding.test.tsx/i.
