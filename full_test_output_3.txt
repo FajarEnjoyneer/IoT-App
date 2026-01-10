@@ -1,0 +1,57 @@
+! Corepack is about to download https://repo.yarnpkg.com/4.11.0/packages/yarnpkg-cli/bin/yarn.js
+FAIL public/app/core/components/Branding/Branding.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@locker/near-membrane-dom/custom-devtools-formatter' from 'public/app/features/plugins/sandbox/sandboxPluginLoader.ts'
+
+    Require stack:
+      public/app/features/plugins/sandbox/sandboxPluginLoader.ts
+      public/app/features/plugins/importer/importPluginModule.ts
+      public/app/features/plugins/importer/pluginImporter.ts
+      public/app/features/plugins/datasource_srv.ts
+      public/app/features/variables/state/actions.ts
+      public/app/features/dashboard/state/DashboardModel.ts
+      public/app/features/dashboard/services/DashboardSrv.ts
+      public/app/features/live/dashboard/dashboardWatcher.ts
+      public/app/features/browse-dashboards/api/browseDashboardsAPI.ts
+      public/app/api/clients/folder/v1beta1/hooks.ts
+      public/app/features/dashboard/api/v1.ts
+      public/app/features/dashboard/api/UnifiedDashboardAPI.ts
+      public/app/features/dashboard/api/dashboard_api.ts
+      public/app/core/services/backend_srv.ts
+      public/test/mocks/getGrafanaContextMock.ts
+      public/test/test-utils.tsx
+      public/app/core/components/Branding/Branding.test.tsx
+
+      23 | // Loads near membrane custom formatter for near membrane proxy objects.
+      24 | if (process.env.NODE_ENV !== 'production') {
+    > 25 |   require('@locker/near-membrane-dom/custom-devtools-formatter');
+         |   ^
+      26 | }
+      27 |
+      28 | const pluginImportCache = new Map<string, Promise<System.Module>>();
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (public/app/features/plugins/sandbox/sandboxPluginLoader.ts:25:3)
+      at Object.<anonymous> (public/app/features/plugins/importer/importPluginModule.ts:18:30)
+      at Object.<anonymous> (public/app/features/plugins/importer/pluginImporter.ts:24:29)
+      at Object.<anonymous> (public/app/features/plugins/datasource_srv.ts:32:25)
+      at Object.<anonymous> (public/app/features/variables/state/actions.ts:102:25)
+      at Object.<anonymous> (public/app/features/dashboard/state/DashboardModel.ts:20:18)
+      at Object.<anonymous> (public/app/features/dashboard/services/DashboardSrv.ts:28:25)
+      at Object.<anonymous> (public/app/features/live/dashboard/dashboardWatcher.ts:17:23)
+      at Object.<anonymous> (public/app/features/browse-dashboards/api/browseDashboardsAPI.ts:75:27)
+      at Object.<anonymous> (public/app/api/clients/folder/v1beta1/hooks.ts:47:30)
+      at Object.<anonymous> (public/app/features/dashboard/api/v1.ts:21:16)
+      at Object.<anonymous> (public/app/features/dashboard/api/UnifiedDashboardAPI.ts:14:13)
+      at Object.<anonymous> (public/app/features/dashboard/api/dashboard_api.ts:19:30)
+      at Object.<anonymous> (public/app/core/services/backend_srv.ts:33:24)
+      at Object.<anonymous> (public/test/mocks/getGrafanaContextMock.ts:12:22)
+      at Object.<anonymous> (public/test/test-utils.tsx:36:32)
+      at Object.<anonymous> (public/app/core/components/Branding/Branding.test.tsx:7:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        11.687 s
+Ran all test suites matching /public\/app\/core\/components\/Branding\/Branding.test.tsx/i.

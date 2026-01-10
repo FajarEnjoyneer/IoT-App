@@ -1,9 +1,23 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { render } from 'test/test-utils';
 import React from 'react';
 import { Branding } from './Branding';
-import { ThemeProvider, createTheme } from '@grafana/ui';
+import { mockThemeContext } from '@grafana/ui';
+import { createTheme } from '@grafana/data';
 
 describe('Branding component', () => {
+    let restore: () => void;
+
+    beforeEach(() => {
+        restore = mockThemeContext(createTheme());
+    });
+
+    afterEach(() => {
+        if (restore) {
+            restore();
+        }
+    });
+
     it('should have the correct AppTitle', () => {
         expect(Branding.AppTitle).toBe('Optimaxx');
     });
@@ -13,24 +27,14 @@ describe('Branding component', () => {
     });
 
     it('should render LoginLogo correctly', () => {
-        const theme = createTheme();
-        render(
-            <ThemeProvider value={theme}>
-                <Branding.LoginLogo />
-            </ThemeProvider>
-        );
+        render(<Branding.LoginLogo />);
         const img = screen.getByRole('img');
         expect(img).toBeInTheDocument();
         expect(img).toHaveAttribute('alt', 'Optimaxx');
     });
 
     it('should render MenuLogo correctly', () => {
-        const theme = createTheme();
-        render(
-            <ThemeProvider value={theme}>
-                <Branding.MenuLogo />
-            </ThemeProvider>
-        );
+        render(<Branding.MenuLogo />);
         const img = screen.getByRole('img');
         expect(img).toBeInTheDocument();
         expect(img).toHaveAttribute('alt', 'Optimaxx');

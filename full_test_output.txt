@@ -1,0 +1,40 @@
+! Corepack is about to download https://repo.yarnpkg.com/4.11.0/packages/yarnpkg-cli/bin/yarn.js
+FAIL public/app/core/components/Branding/Branding.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: TransformStream is not defined
+
+      45 |  * Diff the current dashboard with the original dashboard and the dashboard after migration
+      46 |  * to split the changes into user changes and migration changes.
+    > 47 |  * * User changes: changes made by the user
+         |              ^
+      48 |  * * Migration changes: changes made by the DashboardMigrator after opening the dashboard
+      49 |  *
+      50 |  * @param dashboard current dashboard to be saved
+
+      at Object.<anonymous> (node_modules/@modelcontextprotocol/sdk/node_modules/eventsource-parser/src/stream.ts:57:46)
+      at Object.<anonymous> (node_modules/@modelcontextprotocol/sdk/src/client/streamableHttp.ts:4:1)
+      at Object.<anonymous> (node_modules/@grafana/llm/dist/index.cjs:12:25)
+      at Object.<anonymous> (public/app/features/dashboard/components/GenAI/utils.ts:47:14)
+      at Object.<anonymous> (public/app/features/dashboard/components/GenAI/QuickFeedback.tsx:14:16)
+      at Object.<anonymous> (public/app/features/dashboard/components/GenAI/GenAIHistory.tsx:18:24)
+      at Object.<anonymous> (public/app/features/dashboard/components/GenAI/GenAIButton.tsx:23:23)
+      at Object.<anonymous> (public/app/features/dashboard/components/GenAI/GenAIPanelDescriptionButton.tsx:13:22)
+      at Object.<anonymous> (public/app/features/dashboard/components/PanelEditor/getPanelFrameOptions.tsx:17:38)
+      at Object.<anonymous> (public/app/features/dashboard/components/PanelEditor/OptionsPaneOptions.tsx:31:31)
+      at Object.<anonymous> (public/app/features/dashboard-scene/panel-edit/PanelEditor.tsx:23:29)
+      at Object.<anonymous> (public/app/features/dashboard/dashgrid/DashboardEmpty/DashboardEmptyHooks.ts:27:22)
+      at Object.<anonymous> (public/app/features/dashboard/dashgrid/DashboardEmpty/DashboardEmpty.tsx:22:30)
+      at Object.<anonymous> (public/app/features/dashboard-scene/scene/layout-default/DefaultGridLayoutManager.tsx:18:64)
+      at Object.<anonymous> (public/app/features/dashboard-scene/scene/layout-tabs/TabsLayoutManager.tsx:17:35)
+      at Object.<anonymous> (public/app/features/dashboard-scene/serialization/layoutSerializers/TabsLayoutSerializer.ts:26:28)
+      at Object.<anonymous> (public/app/features/dashboard-scene/scene/layout-tabs/TabItem.tsx:22:31)
+      at Object.<anonymous> (public/app/features/dashboard-scene/conditional-rendering/object.ts:27:18)
+      at Object.<anonymous> (public/app/features/dashboard-scene/conditional-rendering/hooks/useConditionalRenderingEditor.tsx:17:17)
+      at Object.<anonymous> (public/app/features/dashboard-scene/scene/layout-auto-grid/AutoGridItemEditor.tsx:16:40)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        8.037 s
+Ran all test suites matching /public\/app\/core\/components\/Branding\/Branding.test.tsx/i.

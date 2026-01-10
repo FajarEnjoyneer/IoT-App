@@ -5,13 +5,12 @@ import { TransformStream } from 'node:stream/web';
 import { TextEncoder, TextDecoder } from 'util';
 
 // we need to isolate the `@grafana/data` module here now that it depends on `@grafana/i18n`
-jest.isolateModulesAsync(async () => {
-  const { EventBusSrv } = await import('@grafana/data');
-  const testAppEvents = new EventBusSrv();
-  jest.mock('../app/core/app_events', () => ({
+jest.mock('../app/core/app_events', () => {
+  const { EventBusSrv } = jest.requireActual('@grafana/data');
+  return {
     ...jest.requireActual('../app/core/app_events'),
-    appEvents: testAppEvents,
-  }));
+    appEvents: new EventBusSrv(),
+  };
 });
 import { GrafanaBootConfig } from '@grafana/runtime';
 
@@ -66,7 +65,7 @@ global.TextEncoder = TextEncoder;
 global.TextDecoder = TextDecoder;
 global.TransformStream = TransformStream;
 // add scrollTo interface since it's not implemented in jsdom
-Element.prototype.scrollTo = () => {};
+Element.prototype.scrollTo = () => { };
 
 const throwUnhandledRejections = () => {
   process.on('unhandledRejection', (err) => {
@@ -127,10 +126,10 @@ global.ResizeObserver = class ResizeObserver {
 };
 
 global.BroadcastChannel = class BroadcastChannel {
-  onmessage() {}
-  onmessageerror() {}
-  postMessage(data: unknown) {}
-  close() {}
-  addEventListener() {}
-  removeEventListener() {}
+  onmessage() { }
+  onmessageerror() { }
+  postMessage(data: unknown) { }
+  close() { }
+  addEventListener() { }
+  removeEventListener() { }
 };
