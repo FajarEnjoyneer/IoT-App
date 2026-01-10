@@ -106,7 +106,7 @@ func NewIndexProvider(cfg *setting.Cfg, assetsManifest dtos.EntryPointAssets, li
 		index:        t,
 		hooksService: hooksService,
 		data: IndexViewData{
-			AppTitle:     "Grafana",
+			AppTitle:     "Optimaxx",
 			AppSubUrl:    cfg.AppSubURL, // Based on the request?
 			BuildVersion: cfg.BuildVersion,
 			BuildCommit:  cfg.BuildCommit,
