@@ -100,6 +100,10 @@ COPY backend/conf ./conf
 RUN cp conf/sample.ini "$GF_PATHS_CONFIG" && \
     cp conf/ldap.toml /etc/grafana/ldap.toml
 
+# Copy IoT provisioning (dashboards & datasources)
+COPY iot-provisioning/datasources /etc/grafana/provisioning/datasources
+COPY iot-provisioning/dashboards /etc/grafana/provisioning/dashboards
+
 # Copy entrypoint script
 COPY backend/packaging/docker/run.sh /run.sh
 RUN chmod +x /run.sh
