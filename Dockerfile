@@ -7,30 +7,42 @@ RUN apk add --no-cache git
 RUN corepack enable
 
 ENV YARN_HTTP_TIMEOUT=1000000
-ENV NODE_OPTIONS="--dns-result-order=ipv4first --max-old-space-size=8192"
+ENV NODE_OPTIONS="--dns-result-order=ipv4first --max-old-space-size=10240"
 ENV NX_PARALLEL=1
+ENV NX_DAEMON=false
 ENV NODE_ENV=production
 
-WORKDIR /tmp/grafana
+WORKDIR /tmp/grafana/frontend
 
-# Copy everything from grafana directory to ensure workspace integrity
-COPY grafana/ .
+# Copy frontend module
+COPY frontend/ .
+
+# Create symlink for yarn patches (yarn looks in parent directory)
+RUN ln -s /tmp/grafana/frontend/.yarn /tmp/grafana/.yarn
 
 # Install dependencies
 RUN yarn install
 
-# Build frontend
-RUN yarn build
+# 1. Generate themes variables
+RUN yarn nx run grafana:themes-generate
+
+# 2. Build plugins
+RUN yarn nx run-many -t build --projects='tag:scope:plugin'
+
+# 3. Build main application via webpack directly to avoid nx overhead/interruption issues
+RUN NODE_ENV=production ./node_modules/.bin/webpack --config scripts/webpack/webpack.prod.js
 
 # Stage 2: Backend Build
 FROM golang:1.25-alpine AS go-builder
 
 RUN apk add --no-cache gcc g++ make git bash
 
-WORKDIR /tmp/grafana
+WORKDIR /tmp/grafana/backend
 
-# Copy everything from grafana directory
-COPY grafana/ .
+# Copy backend module
+COPY backend/ .
+# Copy package.json from frontend for version information
+COPY frontend/package.json .
 
 # Download dependencies
 RUN go mod download
@@ -78,18 +90,22 @@ RUN if [ ! $(getent group "$GF_GID") ]; then \
 
 # Copy binaries
 # make build-go usually puts binaries in ./bin/
-COPY --from=go-builder /tmp/grafana/bin/./* ./bin/
+COPY --from=go-builder /tmp/grafana/backend/bin/./* ./bin/
 
 # Copy frontend public assets
-COPY --from=js-builder /tmp/grafana/public ./public
+COPY --from=js-builder /tmp/grafana/frontend/public ./public
 
 # Copy configuration files
-COPY grafana/conf ./conf
+COPY backend/conf ./conf
 RUN cp conf/sample.ini "$GF_PATHS_CONFIG" && \
     cp conf/ldap.toml /etc/grafana/ldap.toml
 
+# Copy IoT provisioning (dashboards & datasources)
+COPY iot-provisioning/datasources /etc/grafana/provisioning/datasources
+COPY iot-provisioning/dashboards /etc/grafana/provisioning/dashboards
+
 # Copy entrypoint script
-COPY grafana/packaging/docker/run.sh /run.sh
+COPY backend/packaging/docker/run.sh /run.sh
 RUN chmod +x /run.sh
 
 EXPOSE 3000

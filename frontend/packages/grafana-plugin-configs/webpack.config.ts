@@ -251,7 +251,7 @@ const config = async (env: Env): Promise<Configuration> => {
           // To `compiler.options.output`
           { from: 'README.md', to: '.', force: true },
           { from: 'plugin.json', to: '.' },
-          { from: hasLicense() ? 'LICENSE' : '../../../../../LICENSE', to: '.' }, // Point to Grafana License by default
+          { from: hasLicense() ? 'LICENSE' : '../../../../../LICENSE', to: '.', noErrorOnMissing: true }, // Point to Grafana License by default (optional)
           { from: 'CHANGELOG.md', to: '.', force: true },
           { from: '**/*.json', to: '.', filter: skipFiles }, // TODO<Add an error for checking the basic structure of the repo>
           { from: '**/*.svg', to: '.', noErrorOnMissing: true, filter: skipFiles }, // Optional
@@ -287,26 +287,26 @@ const config = async (env: Env): Promise<Configuration> => {
       new BuildModeWebpackPlugin(),
       ...(env.development
         ? [
-            new ForkTsCheckerWebpackPlugin({
-              async: true,
-              issue: {
-                include: [{ file: '**/*.{ts,tsx}' }],
-              },
-              typescript: { configFile: path.join(process.cwd(), 'tsconfig.json') },
-            }),
-            new ESLintPlugin({
-              extensions: ['.ts', '.tsx'],
-              lintDirtyModulesOnly: true, // don't lint on start, only lint changed files
-              cacheLocation: path.resolve(
-                import.meta.dirname,
-                '../../node_modules/.cache/eslint-webpack-plugin',
-                path.basename(process.cwd()),
-                '.eslintcache'
-              ),
-              configType: 'flat',
-              failOnError: false,
-            }),
-          ]
+          new ForkTsCheckerWebpackPlugin({
+            async: true,
+            issue: {
+              include: [{ file: '**/*.{ts,tsx}' }],
+            },
+            typescript: { configFile: path.join(process.cwd(), 'tsconfig.json') },
+          }),
+          new ESLintPlugin({
+            extensions: ['.ts', '.tsx'],
+            lintDirtyModulesOnly: true, // don't lint on start, only lint changed files
+            cacheLocation: path.resolve(
+              import.meta.dirname,
+              '../../node_modules/.cache/eslint-webpack-plugin',
+              path.basename(process.cwd()),
+              '.eslintcache'
+            ),
+            configType: 'flat',
+            failOnError: false,
+          }),
+        ]
         : []),
     ],
 

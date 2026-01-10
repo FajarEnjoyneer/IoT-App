@@ -24,3 +24,7 @@ docker-compose*.yml
 !.yarn/plugins
 !.yarn/versions
 !.yarn/cache
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/releases
+!frontend/.yarn/plugins

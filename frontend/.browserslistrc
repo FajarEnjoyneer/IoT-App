@@ -1,0 +1,4 @@
+last 3 versions
+not ie <= 11
+not edge <= 17
+firefox esr
