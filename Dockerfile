@@ -4,7 +4,7 @@
 FROM node:22-alpine AS js-builder
 
 RUN apk add --no-cache git
-RUN git config --system core.autocrlf false
+RUN echo "[core]" > /root/.gitconfig && echo "autocrlf = false" >> /root/.gitconfig
 
 RUN corepack enable
 
