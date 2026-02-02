@@ -16,19 +16,26 @@ ENV NODE_ENV=production
 
 WORKDIR /tmp/grafana/frontend
 
-# Copy frontend module
-COPY frontend/ .
+# COPY dependency files first to leverage Docker cache
+COPY frontend/package.json frontend/yarn.lock frontend/.yarnrc.yml ./
+COPY frontend/.yarn ./.yarn
 
-# Install dependencies
-RUN yarn install
+# Install dependencies with cache mount
+RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked \
+    yarn install
+
+# Copy the rest of the frontend source
+COPY frontend/ .
 
 # 1. Generate themes variables
 RUN yarn nx run grafana:themes-generate
 
 # 2. Build plugins
-RUN yarn nx run-many -t build --projects='tag:scope:plugin'
+RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked \
+    yarn nx run-many -t build --projects='tag:scope:plugin'
 
-# 3. Build main application via webpack directly to avoid nx overhead/interruption issues
+# 3. Build main application
+# We use a cache mount for webpack cache if possible, though webpack file cache might be in node_modules
 RUN NODE_ENV=production ./node_modules/.bin/webpack --config scripts/webpack/webpack.prod.js
 
 # Stage 2: Backend Build
@@ -38,16 +45,22 @@ RUN apk add --no-cache gcc g++ make git bash
 
 WORKDIR /tmp/grafana/backend
 
-# Copy backend module
+# Copy dependency files first
+COPY backend/go.mod backend/go.sum ./
+
+# Download dependencies with cache mount
+RUN --mount=type=cache,target=/go/pkg/mod \
+    go mod download
+
+# Copy the rest of the backend source
 COPY backend/ .
-# Copy package.json from frontend for version information
+# Copy package.json from frontend for version information (needed by build.go)
 COPY frontend/package.json .
 
-# Download dependencies
-RUN go mod download
-
-# Build the main grafana binary
-RUN make build-go
+# Build the main grafana binary with build cache
+RUN --mount=type=cache,target=/root/.cache/go-build \
+    --mount=type=cache,target=/go/pkg/mod \
+    make build-go
 
 # Stage 3: Final Image
 FROM alpine:3.23.0
@@ -88,7 +101,6 @@ RUN if [ ! $(getent group "$GF_GID") ]; then \
     chmod -R 777 "$GF_PATHS_DATA" "$GF_PATHS_LOGS" "$GF_PATHS_PLUGINS" "$GF_PATHS_PROVISIONING"
 
 # Copy binaries
-# make build-go usually puts binaries in ./bin/
 COPY --from=go-builder /tmp/grafana/backend/bin/./* ./bin/
 
 # Copy frontend public assets
